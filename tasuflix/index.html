@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasuflix | Premium</title>
+
+<style>
+  :root {
+    --baby-pink: #ffb6c1;
+    --deep-pink: #ff9fb0;
+    --bg-black: #050505;
+    --glass: rgba(255, 255, 255, 0.05);
+    --transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+
+  body { 
+    background-color: var(--bg-black); 
+    color: white; 
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  /* ================= 1. LUXURY SPLASH ================= */
+  #splash {
+    position: fixed; inset: 0;
+    background: url("https://i.imgur.com/pYRFzx3.png") center/cover no-repeat;
+    display: flex; justify-content: center; align-items: center;
+    z-index: 10000;
+    transition: opacity 1.5s ease, filter 1.5s ease;
+  }
+
+  #splash::before {
+    content: ""; position: absolute; inset: 0;
+    background: rgba(0, 0, 0, 0.5); z-index: 1;
+  }
+
+  #splash h1 {
+    position: relative; z-index: 2;
+    font-size: clamp(3rem, 10vw, 6rem);
+    letter-spacing: 20px; color: var(--baby-pink);
+    font-weight: 900; text-transform: uppercase;
+    filter: blur(15px); opacity: 0; transform: scale(1.2);
+    animation: revealLogo 4s forwards;
+    text-shadow: 0 0 30px rgba(255, 182, 193, 0.8);
+  }
+
+  @keyframes revealLogo {
+    20% { filter: blur(10px); opacity: 0.5; transform: scale(1.1); }
+    50% { filter: blur(0px); opacity: 1; transform: scale(1); }
+    80% { filter: blur(0px); opacity: 1; transform: scale(1); }
+    100% { filter: blur(20px); opacity: 0; transform: scale(0.9); }
+  }
+
+  /* ================= 2. THE LOGIN ================= */
+  #login {
+    display: none; height: 100vh; width: 100%;
+    justify-content: center; align-items: center;
+    background: radial-gradient(circle at center, #111 0%, #000 100%);
+    opacity: 0; transition: opacity 1s ease;
+  }
+
+  .login-box {
+    background: var(--glass);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    padding: 60px; border-radius: 40px; text-align: center;
+    border: 1px solid rgba(255, 182, 193, 0.2);
+    width: 90%; max-width: 420px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+    transform: translateY(30px);
+    animation: boxFloat 1.5s forwards 0.5s;
+  }
+
+  @keyframes boxFloat { to { opacity: 1; transform: translateY(0); } }
+
+  .login-box h2 { 
+    color: var(--baby-pink); margin-bottom: 40px; 
+    font-weight: 800; letter-spacing: 5px; font-size: 1.2rem;
+  }
+
+  input {
+    width: 100%; padding: 18px; margin-bottom: 25px;
+    background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 15px; color: white; font-size: 16px;
+    text-align: center; outline: none; transition: var(--transition);
+  }
+
+  input:focus { border-color: var(--baby-pink); background: rgba(255,255,255,0.05); }
+
+  .enter-btn {
+    width: 100%; padding: 18px; background: var(--baby-pink);
+    border: none; border-radius: 15px; font-weight: 900;
+    letter-spacing: 3px; cursor: pointer; transition: var(--transition);
+  }
+
+  .enter-btn:hover { transform: scale(1.02); background: white; box-shadow: 0 0 30px var(--baby-pink); }
+
+  /* ================= 3. MAIN APP ================= */
+  #app { display: none; height: 100vh; position: relative; opacity: 0; transition: opacity 1.5s ease; }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url("https://i.imgur.com/QRaT6kX.jpeg") center/cover no-repeat;
+    opacity: 0.5; z-index: -2;
+    animation: slowZoom 30s infinite alternate;
+  }
+
+  @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+  .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, var(--bg-black) 10%, transparent 100%);
+    z-index: -1;
+  }
+
+  .content {
+    display: flex; flex-direction: column; justify-content: center;
+    height: 100%; padding: 0 10%; max-width: 1000px;
+  }
+
+  .content h1 { 
+    font-size: clamp(3rem, 8vw, 6rem); line-height: 1; margin-bottom: 20px; 
+    font-weight: 900; letter-spacing: -2px;
+  }
+
+  .play-btn {
+    padding: 22px 60px; background: var(--baby-pink); border: none;
+    border-radius: 50px; font-weight: 900; letter-spacing: 2px;
+    cursor: pointer; width: fit-content; transition: var(--transition);
+  }
+
+  .play-btn:hover { background: white; transform: scale(1.1); box-shadow: 0 0 50px rgba(255, 182, 193, 0.4); }
+
+  /* ================= 4. EXPENSIVE MODAL ================= */
+  #playerModal {
+    display: none; position: fixed; inset: 0;
+    z-index: 20000; justify-content: center; align-items: center;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(20px);
+    opacity: 0; transition: opacity 0.8s ease;
+  }
+
+  .modal-container {
+    width: 90%; max-width: 1100px; transform: scale(0.9);
+    transition: var(--transition); position: relative;
+  }
+
+  .video-frame {
+    width: 100%; aspect-ratio: 16/9; background: black;
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid rgba(255, 182, 193, 0.4);
+    box-shadow: 0 0 100px rgba(255, 182, 193, 0.2), 0 50px 100px rgba(0,0,0,0.5);
+  }
+
+  iframe { width: 100%; height: 100%; border: none; }
+
+  .close-x {
+    position: absolute; top: -60px; right: 0;
+    color: var(--baby-pink); font-size: 1.2rem; font-weight: 900;
+    cursor: pointer; letter-spacing: 2px; transition: 0.3s;
+  }
+  .close-x:hover { color: white; letter-spacing: 5px; }
+
+</style>
+</head>
+<body>
+
+<div id="splash"><h1>TASUFLIX</h1></div>
+
+<div id="login">
+  <div class="login-box">
+    <h2>PRIVATE SCREENING</h2>
+    <input type="password" id="passInput" placeholder="Access Code">
+    <button class="enter-btn" onclick="checkPass()">UNLOCK</button>
+  </div>
+</div>
+
+<div id="app">
+  <div class="hero-bg"></div>
+  <div class="overlay"></div>
+  <div class="content">
+    <h1 style="color:white">The <span style="color:var(--baby-pink)">Premium</span> Selection.</h1>
+    <p style="color: rgba(255,255,255,0.6); margin-bottom: 40px; font-size: 1.2rem;">Exclusively prepared for a very special person.</p>
+    <button class="play-btn" onclick="openVid()">▶ WATCH NOW</button>
+  </div>
+</div>
+
+<div id="playerModal">
+  <div class="modal-container" id="modalContainer">
+    <div class="close-x" onclick="closeVid()">✕ CLOSE PLAYER</div>
+    <div class="video-frame">
+      <iframe id="videoFrame" src="https://drive.google.com/file/d/1wddeNvaBD5-Uq2xI0k8NFQ2KEIpYmd0-/preview" allow="autoplay; fullscreen"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  const MY_PASS = "tasmimbabo";
+
+  // Splash to Login Transition
+  window.onload = function() {
+    setTimeout(function() {
+      const splash = document.getElementById('splash');
+      const login = document.getElementById('login');
+      splash.style.opacity = '0';
+      splash.style.filter = 'blur(30px)';
+      
+      setTimeout(function() {
+        splash.style.display = 'none';
+        login.style.display = 'flex';
+        setTimeout(() => { login.style.opacity = '1'; }, 50);
+      }, 1500);
+    }, 4000); 
+  };
+
+  function checkPass() {
+    const val = document.getElementById('passInput').value;
+    if (val.toLowerCase() === MY_PASS.toLowerCase()) {
+      const login = document.getElementById('login');
+      const app = document.getElementById('app');
+      login.style.opacity = '0';
+      setTimeout(() => {
+        login.style.display = 'none';
+        app.style.display = 'block';
+        setTimeout(() => { app.style.opacity = '1'; }, 50);
+      }, 1000);
+    } else {
+      alert("Unauthorized Access.");
+    }
+  }
+
+  // Smooth Video Modal
+  function openVid() {
+    const modal = document.getElementById('playerModal');
+    const container = document.getElementById('modalContainer');
+    modal.style.display = 'flex';
+    setTimeout(() => {
+      modal.style.opacity = '1';
+      container.style.transform = 'scale(1)';
+    }, 50);
+  }
+
+  function closeVid() {
+    const modal = document.getElementById('playerModal');
+    const container = document.getElementById('modalContainer');
+    const frame = document.getElementById('videoFrame');
+    
+    modal.style.opacity = '0';
+    container.style.transform = 'scale(0.9)';
+    
+    setTimeout(() => {
+      modal.style.display = 'none';
+      const tempSrc = frame.src;
+      frame.src = ""; // Hard reset to stop audio
+      frame.src = tempSrc;
+    }, 800);
+  }
+</script>
+
+</body>
+</html>
